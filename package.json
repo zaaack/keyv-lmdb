@@ -1,6 +1,6 @@
 {
   "name": "keyv-lmdb",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "LMDB storage adapter for Keyv, using lmdb-js for fast and reliable key-value storage.",
   "main": "lib/index.js",
   "typings": "lib/index",
@@ -9,7 +9,7 @@
     "build": "tsc",
     "test": "tsc && rm -rf ./node_modules/.cache && vitest run",
     "preversion": "pnpm test",
-    "postversion": "git add -A && git push origin master --tags"
+    "postversion": "git add -A && git push origin main --tags"
   },
   "files": [
     "lib"
