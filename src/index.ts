@@ -16,13 +16,11 @@ export interface Options {
   /** Event turn batching */
   eventTurnBatching?: boolean
   dialect: string
-  url: string
 }
 
 export const defaultOpts: Options = {
   path: `${process.cwd()}/keyv-lmdb-data`,
-  dialect: 'lmdb',
-  url: 'lmdb://',
+  dialect: "redis"
 }
 
 export class KeyvLmdb extends EventEmitter implements KeyvStoreAdapter {
