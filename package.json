@@ -24,9 +24,9 @@
   "author": "zaaack",
   "license": "MIT",
   "devDependencies": {
-    "@keyv/test-suite": "^2.1.1",
+    "@keyv/test-suite": "^2.1.2",
     "@types/node": "^24.5.2",
-    "keyv": "^5.5.3",
+    "keyv": "^5.6.0",
     "typescript": "^5.9.3",
     "vitest": "^3.2.4"
   },

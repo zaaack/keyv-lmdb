@@ -1,26 +1,19 @@
 'use strict'
 
-import { open, type RootDatabase, type Database } from 'lmdb'
+import { open, type RootDatabase, type Database, type RootDatabaseOptionsWithPath } from 'lmdb'
 import EventEmitter from 'events'
 import type { KeyvStoreAdapter } from 'keyv'
 
-export interface Options {
-  /** Path to the LMDB database directory */
-  path: string
+export interface Options extends RootDatabaseOptionsWithPath {
   /** LMDB database name (for multiple DBs under one root) */
   name?: string
-  /** Compression setting */
-  compression?: boolean
-  /** Transaction commit delay in ms */
-  commitDelay?: number
-  /** Event turn batching */
-  eventTurnBatching?: boolean
+  /** @internal Required by keyv for iterable adapter detection */
   dialect: string
 }
 
 export const defaultOpts: Options = {
   path: `${process.cwd()}/keyv-lmdb-data`,
-  dialect: "redis"
+  dialect: 'redis',
 }
 
 export class KeyvLmdb extends EventEmitter implements KeyvStoreAdapter {
@@ -30,22 +23,17 @@ export class KeyvLmdb extends EventEmitter implements KeyvStoreAdapter {
   private _db: Database
   private _root: RootDatabase
 
-  constructor(options?: Partial<Options>) {
+  constructor(options?: Options) {
     super()
     this.opts = Object.assign({}, defaultOpts, options)
 
-    const openOpts: Record<string, any> = {
-      compression: this.opts.compression ?? true,
-      useVersions: false,
-      eventTurnBatching: this.opts.eventTurnBatching ?? true,
-      commitDelay: this.opts.commitDelay ?? 0,
-    }
+    const { name, dialect: _, ...lmdbOpts } = this.opts
 
-    if (this.opts.name) {
-      this._root = open(this.opts.path, openOpts)
-      this._db = this._root.openDB({ name: this.opts.name })
+    if (name) {
+      this._root = open(this.opts.path!, lmdbOpts)
+      this._db = this._root.openDB({ name })
     } else {
-      this._root = open(this.opts.path, openOpts)
+      this._root = open(this.opts.path!, lmdbOpts)
       this._db = this._root
     }
   }
